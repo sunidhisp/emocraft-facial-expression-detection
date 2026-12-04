@@ -1,0 +1,14 @@
+tensorflow>=2.20
+numpy
+pandas
+scikit-learn
+matplotlib
+opencv-python-headless
+onnx
+onnxruntime
+tf2onnx
+fastapi
+uvicorn
+python-multipart
+pytest
+httpx

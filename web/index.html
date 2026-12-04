@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmoCraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <a class="logo" href="#home">EmoCraft</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#image">Image</a><a href="#video">Video</a>
+  </nav>
+  <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</header>
+<main id="main" tabindex="-1">
+  <section data-page="home" class="hero">
+    <h1>Read the room, <em>gently</em>.</h1>
+    <p>Drop in a photo or a clip and see which expressions the model picks up, how sure it is and when it isn't sure at all.</p>
+    <p class="row"><a class="btn" href="#image">Try a photo</a><a class="btn ghost" href="#video">Try a video</a></p>
+    <div class="moods" role="group" aria-label="Preview colour moods"></div>
+    <p id="mood-note" aria-live="polite">Tap a mood to tint the page.</p>
+    <p id="status" class="pill" role="status">Checking the model…</p>
+  </section>
+
+  <section data-page="image" hidden>
+    <h2>Analyse a photo</h2>
+    <form class="card" data-kind="image">
+      <label class="drop">Choose or drop an image (max 10 MB)<input type="file" accept="image/*" required></label>
+      <label>Say “uncertain” below <output>45%</output><input type="range" min="0.2" max="0.9" step="0.05" value="0.45"></label>
+      <button class="btn">Analyse photo</button>
+      <p class="msg" role="status"></p>
+    </form>
+    <div class="result" aria-live="polite"></div>
+  </section>
+
+  <section data-page="video" hidden>
+    <h2>Analyse a video</h2>
+    <form class="card" data-kind="video">
+      <label class="drop">Choose or drop a video (max 100 MB, first 1800 frames)<input type="file" accept="video/*" required></label>
+      <label>Say “uncertain” below <output>45%</output><input type="range" min="0.2" max="0.9" step="0.05" value="0.45"></label>
+      <button class="btn">Analyse video</button>
+      <p class="msg" role="status"></p>
+    </form>
+    <div class="result" aria-live="polite"></div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
